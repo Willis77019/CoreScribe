@@ -23,7 +23,7 @@ What it does:
     3. Puts the result in dist\\CoreScribe, laid out so a new user sees only
        what they need:
            CoreScribe.exe      small launcher (launcher.c), the file to double-click
-           README.txt, .env.example, LICENSE.txt
+           README.txt, .env.example, LICENSE.txt, the user manual (.docx)
            CoreScribe_files\\  the program itself (CoreScribe_main.exe), its
                                libraries, splash pictures and Background starters
 
@@ -167,7 +167,8 @@ START HERE
    because the program is not signed: choose More info > Run anyway.
 
 4. Enter a project name and the folder it lives in, press
-   "Create / check project", then run the steps in order.
+   "Create / check project", then run the steps in order. The user manual
+   in this folder (a Word document) explains every step.
 
 GOOD TO KNOW
 
@@ -272,6 +273,10 @@ def finish(make_zip, icon):
     shutil.copytree(built, os.path.join(DIST, FILES))
     build_launcher(icon, os.path.join(DIST, APP + ".exe"))
     shutil.copy(os.path.join(ROOT, "LICENSE"), os.path.join(DIST, "LICENSE.txt"))
+    manuals = glob.glob(os.path.join(ROOT, "CoreScribe user manual v*.docx"))
+    if len(manuals) != 1:
+        raise SystemExit(f"Expected one 'CoreScribe user manual v*.docx' in {ROOT}, found {len(manuals)}")
+    shutil.copy(manuals[0], DIST)
     with open(os.path.join(DIST, ".env.example"), "w", encoding="utf-8") as f:
         f.write(ENV_EXAMPLE)
     with open(os.path.join(DIST, "README.txt"), "w", encoding="utf-8") as f:
