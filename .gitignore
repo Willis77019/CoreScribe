@@ -1,0 +1,21 @@
+# Secrets - never commit the Gemini key
+.env
+
+# Local virtual environment and Nuitka build output
+.venv/
+_build/
+dist/
+*.build/
+*.dist/
+*.onefile-build/
+nuitka-crash-report.xml
+
+# Personal settings / usage log written by the program
+WorkingCodeParts/startup_settings.json
+WorkingCodeParts/gemini_usage.csv
+WorkingCodeParts/error_log.txt
+
+# Python caches
+__pycache__/
+*.pyc
+_build_log.txt

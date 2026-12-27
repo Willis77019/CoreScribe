@@ -1,0 +1,8 @@
+# Packages the workflow scripts use (WorkingCodeParts)
+opencv-python
+numpy
+pillow
+matplotlib
+pydantic
+python-dotenv
+google-genai

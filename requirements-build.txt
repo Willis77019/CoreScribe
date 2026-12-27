@@ -1,0 +1,5 @@
+# For build_exe.py (the compiled .exe); install into .venv with:
+#   .venv\Scripts\python.exe -m pip install -r requirements-build.txt
+-r requirements.txt
+nuitka
+ordered-set
