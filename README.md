@@ -38,14 +38,71 @@ The interpretation steps send your core-photo tiles and your background text to 
 
 ## Run from the Python source
 
-Needs Windows and Python 3.12.
+For Windows, with Python 3.12 or 3.13 from [python.org](https://www.python.org/downloads/) or Anaconda. CoreScribe opens in its own windows; VS Code or Jupyter is only used to start it.
 
-```
-pip install -r requirements.txt
-python WorkingCodeParts/00-Startup.py
-```
+### 1. Download the code and add your Gemini key (once)
 
-Put the `.env` file with your key in the top folder, beside this README.
+1. On the GitHub page, click the green **Code** button, then **Download ZIP**.
+2. Right-click the .zip, choose **Extract All...**, and extract it to a folder such as Documents. Find the folder that contains `README.md`, `requirements.txt` and `WorkingCodeParts`. This is the **CoreScribe folder** used below (it may be named `CoreScribe-main`, inside another folder of the same name).
+3. Open Notepad and type one line, using your own key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey):
+
+   ```
+   GEMINI_API_KEY=paste_your_key_here
+   ```
+
+4. Choose **File > Save As**, go to the CoreScribe folder, set **Save as type** to **All files**, and name the file `.env` (with the dot, and no `.txt` on the end).
+
+Then follow **either** 2A or 2B.
+
+### 2A. VS Code
+
+1. Install the **Python** extension by Microsoft (Extensions icon on the left bar), if you do not have it.
+2. Choose **File > Open Folder...** and select the CoreScribe folder.
+3. Press **Ctrl+Shift+P**, type `Python: Select Interpreter`, and pick your Python 3.12 or 3.13.
+4. In the file list, open `WorkingCodeParts`, then click `00-Startup.py`.
+5. Install the packages (first time only): choose **Terminal > New Terminal**, type this line and press Enter:
+
+   ```
+   python -m pip install -r requirements.txt
+   ```
+
+6. Click the **Run** triangle at the top right of the `00-Startup.py` tab. The CoreScribe window opens.
+
+Next time, open the folder and repeat steps 4 and 6.
+
+### 2B. Jupyter Notebook or JupyterLab
+
+Run Jupyter on your own computer; an online service such as Google Colab cannot show the CoreScribe windows.
+
+1. Start Jupyter, go to the CoreScribe folder, and create a new Python 3 notebook **in that folder**, beside `requirements.txt`.
+2. Install the packages (first time only). Paste this into a cell and press **Shift+Enter**:
+
+   ```
+   %pip install -r requirements.txt
+   ```
+
+   When it finishes, choose **Kernel > Restart**.
+3. Paste this into a new cell and press **Shift+Enter**:
+
+   ```
+   import sys
+   !"{sys.executable}" WorkingCodeParts/00-Startup.py
+   ```
+
+The CoreScribe window opens; look behind your browser if you do not see it. The cell shows `[*]` for as long as CoreScribe is open, which is normal. Messages from the program appear below the cell.
+
+Next time, open the same notebook and run only the cell in step 3.
+
+### If it does not start
+
+| Message | What to do |
+|---|---|
+| `No module named 'cv2'` (or another name) | The packages went into a different Python. In VS Code, repeat steps 3 and 5 in a new terminal; in Jupyter, repeat step 2 |
+| `python` is not recognized (VS Code terminal) | Close the terminal, repeat step 3, and open a new one. With Anaconda, you can instead run the install line from **Anaconda Prompt**, after typing `cd` and the path of the CoreScribe folder |
+| `No such file or directory: 'requirements.txt'` | VS Code or the notebook is not in the CoreScribe folder |
+| The project box shows `missing` for the Gemini key file | `.env` is in the wrong folder, or was saved as `.env.txt`. In File Explorer, turn on **View > Show > File name extensions** to check |
+
+### Build the Windows program
 
 To build the Windows program yourself, make a virtual environment in `.venv`, then:
 
