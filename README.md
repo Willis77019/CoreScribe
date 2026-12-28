@@ -10,7 +10,7 @@ It is written for sedimentologists and geologists who log clastic or carbonate/e
 
 ## Get started on Windows (no Python needed)
 
-1. Download `CoreScribe.zip` from this repository's **Releases** page (right-hand side of the GitHub page).
+1. Download `CoreScribe.zip` from the [**Releases**](https://github.com/Willis77019/CoreScribe/releases/latest) page.
 2. Right-click the .zip and choose **Extract All...**, into a folder you can write to, such as Documents.
 3. Copy `.env.example`, rename the copy to `.env`, open it in Notepad and paste your Gemini key after `GEMINI_API_KEY=`. You can get a free key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
 4. Double-click **CoreScribe.exe**. The program is not signed, so Windows may show "Windows protected your PC": choose **More info**, then **Run anyway**.
@@ -18,6 +18,11 @@ It is written for sedimentologists and geologists who log clastic or carbonate/e
 Keep `CoreScribe.exe` and the `CoreScribe_files` folder together.
 
 The [user manual](CoreScribe%20user%20manual%20v1.0.docx) covers every step.
+
+## Video tutorial and example project
+
+- **Video:** a detailed, step-by-step guide to using CoreScribe, on YouTube. *(Link coming soon.)*
+- **Example project:** the worked project files used in the video, to explore or experiment with: [Willis_Wheatstone2.zip on Google Drive](https://drive.google.com/file/d/1EXSR0GAysP8AWgwgxJRDTVvP2FncWeDX/view?usp=drive_link). **This is a large download (about 10 GB)**, and you need at least as much free space again to extract it.
 
 ## What it does
 
@@ -110,6 +115,25 @@ To build the Windows program yourself, make a virtual environment in `.venv`, th
 .venv\Scripts\python.exe -m pip install -r requirements-build.txt
 .venv\Scripts\python.exe build_exe.py --no-console --zip
 ```
+
+## Help test CoreScribe
+
+CoreScribe is at an early stage, and testers and co-developers are welcome. So far it has been tested on:
+
+- a few longer cores through shallow-marine deposits
+- very short deep-water and carbonate examples
+
+**Other types of deposits** will need a modified background prompt (the project's `Background.txt`), and may eventually need changes to the Python data templates.
+
+**Different questions** may also need different prompts. Two people working on the same core might focus on different things, such as basic sedimentary structures, or more advanced diagenetic or ichnologic relationships.
+
+If you find CoreScribe useful, please share what you learn:
+
+- **[Discussions](https://github.com/Willis77019/CoreScribe/discussions):** your experiences, questions, ideas and example background prompts. It helps to mention the type of deposit and what you were trying to describe.
+- **[Issues](https://github.com/Willis77019/CoreScribe/issues):** bugs. Please include the step you were on and any error message.
+- **Pull requests:** code improvements. For larger changes, please start a discussion first.
+
+Please do not post confidential core photos or data, or your Gemini key.
 
 ## License and author
 
