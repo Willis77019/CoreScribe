@@ -21,7 +21,7 @@ The [user manual](CoreScribe%20user%20manual%20v1.0.docx) covers every step.
 
 ## Video tutorial and example project
 
-- **Video:** a detailed, step-by-step guide to using CoreScribe, on YouTube. *(Link coming soon.)*
+- **Video:** [CoreScribe Tutorial on YouTube](https://youtu.be/5RoVIHh-BJg), a detailed, step-by-step guide to using CoreScribe.
 - **Example project:** the worked project files used in the video, to explore or experiment with: [Willis_Wheatstone2.zip on Google Drive](https://drive.google.com/file/d/1EXSR0GAysP8AWgwgxJRDTVvP2FncWeDX/view?usp=drive_link). **This is a large download (about 10 GB)**, and you need at least as much free space again to extract it.
 
 ## What it does
